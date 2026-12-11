@@ -76,7 +76,7 @@ index 3ba2fd4..dcbd143 100644
  {
  	thread_t thread;
 -	int enabled = 1;
-+	int enabled = 0; /*7420 keys off test1*/
++	int enabled = A5_KEYS_DEFAULT;
  	if (a5_keys_started) {
  		return;
  	}
@@ -118,7 +118,7 @@ index 7ba309b..ba647a8 100644
 +#define S8BAT_FG                0x36u
 +#define S8BAT_CHG               0x69u
 +#define S8TS_FINGERS            10
-+#define S8_I2C_CLKIN            24000000u
++#define S8_I2C_CLKIN            26000000u
 +#define S8_I2C_SCL_HZ           400000u
 +
 +static vm_offset_t s8ts_i2c, s8ts_alive, s8bat_i2c;
@@ -365,7 +365,7 @@ index 7ba309b..ba647a8 100644
 +	uint8_t b[11] = {0};
 +	thread_t thread;
 +	int enabled = 1;
-+	(void)PE_parse_boot_argn("s8touch", &enabled, sizeof(enabled)); enabled = 0;
++	(void)PE_parse_boot_argn("s8touch", &enabled, sizeof(enabled)); enabled = 0; /*7420-touch-off*/
 +	(void)PE_parse_boot_argn("sweetfb_native", &s8ts_native, sizeof(s8ts_native));
 +	if (!enabled) {
 +		printf("S8 TOUCH: disabled\n");
@@ -518,7 +518,7 @@ index 6b926fe..e70a4ce 100644
  	__builtin_arm_dsb(0xf);
  
 +#if defined(EXYNOS_UFS)
-+	(void)su.vs_regs; /*7420 VS-UFS off test1*/  /* slot 0: SCSI */
++	(void)su.vs_regs; /*7420 VS-UFS off*/  /* slot 0: SCSI */
 +#endif
  	ufs_wr(REG_UTRLDBR, 1);
  	uint64_t deadline;
@@ -658,7 +658,7 @@ index 9969739..0535b28 100644
 +    int *external, int *charging, int *full);
 +static inline int sweet_spmi_init(void) { return -1; }
 +static inline int sweet_spmi_read(unsigned, unsigned, uint8_t *) { return -1; }
-+#define SWEET_BAT_MAH 2600u
++#define SWEET_BAT_MAH 3000u
 +#else
  /* bsd/dev/sweet_spmi.c */
  extern "C" int sweet_spmi_init(void);
@@ -914,7 +914,7 @@ index 356ff51..ec6b9da 100644
  	uint32_t hz = 10;
  	PE_parse_boot_argn("sweetfb_hz", &hz, sizeof(hz));
  	fFlushTicks = (hz == 0 || hz >= 60) ? 1 : 60 / hz;
-+	fMinGap = 24000000ULL / (hz == 0 ? 60 : hz);     /* 26 MHz timebase */
++	fMinGap = 26000000ULL / (hz == 0 ? 60 : hz);     /* 26 MHz timebase */
 +	fPresentLock = IOLockAlloc();
 +	if (fPresentLock == NULL) {
 +		return false;
@@ -1478,7 +1478,7 @@ index e6718d4..b6f812d 100644
 +#define A5_FB_2M_BLOCKS               8           /* 1440*2560*4 bytes */
 +#define A5_ENTRY_MARKER_PHYS          0x600ff000  /* slot in the loader's pstore text */
 +#define A5_BOOT_MPIDR                 0x100       /* first Cortex-A53 */
-+#define A5_KEYS_DEFAULT               1           /* S8 keys: GPA0/GPA2 */
++#define A5_KEYS_DEFAULT               0           /* S8 keys: GPA0/GPA2 */
 +#define A5_TOUCH_DEFAULT              0           /* A5 ZT7538 path absent */
 +#define A5_KLOG_PHYS                  0x60180000  /* TWRP ramoops pmsg zone */
 +#define A5_KLOG_SIZE                  0x80000
@@ -1497,7 +1497,7 @@ index e6718d4..b6f812d 100644
 +#define A5_FB_2M_BLOCKS               5
 +#define A5_ENTRY_MARKER_PHYS          0x469ff100
 +#define A5_BOOT_MPIDR                 0
-+#define A5_KEYS_DEFAULT               1
++#define A5_KEYS_DEFAULT               0
 +#define A5_TOUCH_DEFAULT              1
 +#endif
 +
