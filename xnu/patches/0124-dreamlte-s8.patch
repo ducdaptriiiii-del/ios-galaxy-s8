@@ -118,7 +118,7 @@ index 7ba309b..ba647a8 100644
 +#define S8BAT_FG                0x36u
 +#define S8BAT_CHG               0x69u
 +#define S8TS_FINGERS            10
-+#define S8_I2C_CLKIN            26000000u
++#define S8_I2C_CLKIN            24000000u
 +#define S8_I2C_SCL_HZ           400000u
 +
 +static vm_offset_t s8ts_i2c, s8ts_alive, s8bat_i2c;
@@ -233,9 +233,9 @@ index 7ba309b..ba647a8 100644
 +		x = x * 1080 / 4096;
 +		y = y * 1920 / 4096;
 +	} else {
-+		/* 1125x2436 is shown centered on the 1440x2960 panel. */
++		/* 1125x2436 is shown centered on the 1440x2560 panel. */
 +		int px = (int)(x * 1440 / 4096) - (1440 - 1125) / 2;
-+		int py = (int)(y * 2960 / 4096) - (2960 - 2436) / 2;
++		int py = (int)(y * 2560 / 4096) - (2560 - 2436) / 2;
 +		px = px < 0 ? 0 : (px > 1124 ? 1124 : px);
 +		py = py < 0 ? 0 : (py > 2435 ? 2435 : py);
 +		x = (unsigned)px * 1080 / 1125;
@@ -914,7 +914,7 @@ index 356ff51..ec6b9da 100644
  	uint32_t hz = 10;
  	PE_parse_boot_argn("sweetfb_hz", &hz, sizeof(hz));
  	fFlushTicks = (hz == 0 || hz >= 60) ? 1 : 60 / hz;
-+	fMinGap = 26000000ULL / (hz == 0 ? 60 : hz);     /* 26 MHz timebase */
++	fMinGap = 24000000ULL / (hz == 0 ? 60 : hz);     /* 26 MHz timebase */
 +	fPresentLock = IOLockAlloc();
 +	if (fPresentLock == NULL) {
 +		return false;
@@ -1471,11 +1471,11 @@ index e6718d4..b6f812d 100644
 + */
 +#define DREAMLTE                      1
 +#if defined(DREAMLTE)
-+#define A5_FB_PHYS                    0xcc000000  /* s3cfb.bootloaderfb */
++#define A5_FB_PHYS                    0xe2a00000  /* s3cfb.bootloaderfb */
 +#define A5_FB_WIDTH                   1440
-+#define A5_FB_HEIGHT                  2960
++#define A5_FB_HEIGHT                  2560
 +#define A5_FB_STRIDE                  5760        /* bytes per row */
-+#define A5_FB_2M_BLOCKS               9           /* 1440*2960*4 bytes */
++#define A5_FB_2M_BLOCKS               8           /* 1440*2560*4 bytes */
 +#define A5_ENTRY_MARKER_PHYS          0x920ff000  /* slot in the loader's pstore text */
 +#define A5_BOOT_MPIDR                 0x100       /* first Cortex-A53 */
 +#define A5_KEYS_DEFAULT               1           /* S8 keys: GPA0/GPA2 */
