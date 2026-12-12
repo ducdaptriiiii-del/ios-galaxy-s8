@@ -40,7 +40,7 @@ env:
 jobs:
   build:
     # macos-14 is gone on GitHub. macos-15 must use Xcode 15.4 (Xcode 16's iig breaks xnu-8796)
-    runs-on: macos-15
+    runs-on: macos-13
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
